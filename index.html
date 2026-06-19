@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDI Fútbol - Plan de Desarrollo Individual</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- HEADER -->
+    <header>
+      <div class="brand-section">
+        <div class="shield-container">
+          <img src="recursos/ESCUDO.jpg" alt="Escudo Club" class="brand-logo" id="clubShield">
+          <div id="shieldFallback" class="shield-fallback" style="display: none;">🛡️</div>
+        </div>
+        <div class="brand-title">
+          <h1 id="appTitle">P.D.I. - Plan de Desarrollo Individual</h1>
+          <p id="appSubtitle">Inter Lleida Mangraners C.F.</p>
+        </div>
+      </div>
+      
+      <!-- Microcycle Navigation / Selector -->
+      <div class="microcycle-container" id="microcycleContainer">
+        <span class="microcycle-label">Día del Microciclo:</span>
+        <div class="microcycle-selector" id="microcycleSelector">
+          <button class="micro-btn" data-day="MD_plus_1" title="Día posterior al partido. Foco en la regeneración fisiológica y psicológica.">
+            <span class="day-code">MD+1</span>
+            <span class="day-name">Recuperación</span>
+          </button>
+          <button class="micro-btn" data-day="MD_minus_4" title="Día de mayor carga neural. Espacios reducidos, fuerza y duelos.">
+            <span class="day-code">MD-4</span>
+            <span class="day-name">Tensión (Fuerza)</span>
+          </button>
+          <button class="micro-btn active" data-day="MD_minus_3" title="Día de mayor volumen táctico y físico. Espacios amplios y resistencia.">
+            <span class="day-code">MD-3</span>
+            <span class="day-name">Duración (Resist.)</span>
+          </button>
+          <button class="micro-btn" data-day="MD_minus_2" title="Foco en la velocidad y la toma de decisiones rápida. Volumen bajo.">
+            <span class="day-code">MD-2</span>
+            <span class="day-name">Velocidad</span>
+          </button>
+          <button class="micro-btn" data-day="MD_minus_1" title="Puesta a punto final. Activación física, reactividad y balón parado.">
+            <span class="day-code">MD-1</span>
+            <span class="day-name">Activación</span>
+          </button>
+          <button class="micro-btn matchday" data-day="MD" title="Día de Competición / Partido.">
+            <span class="day-code">MD</span>
+            <span class="day-name">PARTIDO</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="header-divider"></div>
+
+    <!-- TABS NAVIGATION -->
+    <div class="tab-navigation">
+      <button class="tab-btn active" id="tabGameModel" data-tab="gamemodel">
+        <span class="tab-icon">🧠</span> Modelo de Juego
+      </button>
+      <button class="tab-btn" id="tabPositionalProfile" data-tab="positionalprofile">
+        <span class="tab-icon">📐</span> Perfil de Posición
+      </button>
+      <button class="tab-btn" id="tabSquad" data-tab="squad">
+        <span class="tab-icon">👥</span> Plantilla
+      </button>
+      <button class="tab-btn" id="tabProfile" data-tab="profile">
+        <span class="tab-icon">👤</span> Ficha de Jugador
+      </button>
+      <button class="tab-btn" id="tabEvaluation" data-tab="evaluation">
+        <span class="tab-icon">📊</span> Evaluación
+      </button>
+      <button class="tab-btn" id="tabPDI" data-tab="pdi">
+        <span class="tab-icon">📋</span> Plan PDI
+      </button>
+    </div>
+
+    <!-- MAIN DASHBOARD CONTENT -->
+    <div class="dashboard-grid tab-gamemodel-active" id="dashboardGrid">
+      
+      <!-- SIDEBAR: PLAYER SELECTION & PROFILE -->
+      <!-- SIDEBAR: PLAYER SELECTION & PROFILE SUMMARY -->
+      <aside class="sidebar" id="sidebarPanel">
+        
+        <!-- Player Selector Card -->
+        <div class="card player-selector-card" id="playerSelectorCard">
+          <h2 class="card-title">
+            <span>👥 Selección de Jugador</span>
+            <button class="btn btn-icon" id="btnAddPlayer" title="Añadir nuevo jugador">➕</button>
+          </h2>
+          <div class="select-wrapper">
+            <select id="playerDropdown" class="form-control">
+              <!-- Dynamically populated via JS -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Player Read-Only Summary Card (Shown in Tab 1) -->
+        <div class="card player-summary-card" id="playerSummaryCard">
+          <div class="profile-header">
+            <div class="player-avatar" id="summaryAvatar">⚽</div>
+            <div class="player-meta-title">
+              <h3 id="summaryPlayerName">Selecciona un jugador</h3>
+              <p><span id="summaryPlayerPos" class="badge">Posición</span> | Dorsal <span id="summaryPlayerNumber">-</span></p>
+            </div>
+          </div>
+
+          <div class="profile-settings">
+            <!-- Read-only Accumulated Physical Load -->
+            <div class="summary-load-container">
+              <span class="section-subtitle">Carga Física Acumulada</span>
+              <div class="summary-load-badge" id="summaryLoadBadge">Óptimo (3/5)</div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Aspects to Improve & Enhance -->
+            <div class="focus-group">
+              <h4 class="section-subtitle">🎯 Virtudes</h4>
+              <div class="tags-container" id="summaryEnhanceTags">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+
+            <div class="focus-group">
+              <h4 class="section-subtitle">⚠️ A Mejorar</h4>
+              <div class="tags-container" id="summaryImproveTags">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+
+            <div class="divider"></div>
+            
+            <!-- Quick Edit Shortcut -->
+            <button class="btn btn-secondary btn-full" id="btnEditProfileShortcut">
+              ✏️ Editar Ficha Completa
+            </button>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- MAIN WORKSPACE: THE DYNAMIC PDI GENERATOR -->
+      <main class="main-content">
+        
+        <!-- TAB 1: PLAN DE ENTRENAMIENTO (PDI) -->
+        <div id="pdiViewContainer">
+          <!-- Welcome Screen (Shown if no players) -->
+          <div class="card welcome-card" id="welcomeCard" style="display: none;">
+            <div class="welcome-graphics">🛡️</div>
+            <h2>¡Bienvenido al Gestor de PDI del Inter Lleida!</h2>
+            <p>Para empezar a diseñar entrenamientos individualizados, crea un jugador o selecciona uno de la base de datos de plantilla.</p>
+            <button class="btn btn-primary" id="btnWelcomeAddPlayer">
+              <span>➕ Crear Primer Jugador</span>
+            </button>
+          </div>
+
+          <!-- PDI Output View -->
+          <div class="pdi-output-container" id="pdiOutputContainer">
+            
+            <!-- KPI Indicator Cards / Summary for current day -->
+            <div class="kpi-row">
+              <div class="kpi-card target-load">
+                <span class="kpi-label">Intensidad Física Recomendada</span>
+                <div class="kpi-value" id="kpiTargetLoad">MEDIO</div>
+                <span class="kpi-desc" id="kpiTargetLoadDesc">Basado en el día del microciclo y la fatiga</span>
+              </div>
+              
+              <div class="kpi-card session-focus">
+                <span class="kpi-label">Foco Metodológico de Sesión</span>
+                <div class="kpi-value" id="kpiSessionFocus">DURACIÓN</div>
+                <span class="kpi-desc" id="kpiSessionFocusDesc">Periodización Táctica</span>
+              </div>
+              
+              <div class="kpi-card risk-index">
+                <span class="kpi-label">Índice de Riesgo de Lesión</span>
+                <div class="kpi-value" id="kpiRiskIndex">BAJO</div>
+                <span class="kpi-desc" id="kpiRiskIndexDesc">Control de Carga Acumulada</span>
+              </div>
+            </div>
+
+            <!-- Alert banner (shown when physical load is extreme) -->
+            <div class="alert-banner" id="overloadAlert" style="display: none;">
+              <span class="alert-icon">⚠️</span>
+              <div class="alert-text">
+                <strong>Alerta de Fatiga Crítica (Carga Física: <span id="alertLoadVal">5/5</span>)</strong>
+                <p>El jugador acumula fatiga excesiva. Se ha modificado el plan reduciendo drásticamente la intensidad y priorizando el trabajo de recuperación activa y prevención de lesiones.</p>
+              </div>
+            </div>
+
+            <!-- The PDI Document Card -->
+            <div class="card pdi-document-card" id="pdiDocument">
+              
+              <!-- Document Header -->
+              <div class="pdi-doc-header">
+                <div class="pdi-doc-logo-title">
+                  <div class="doc-badge">PDI</div>
+                  <div>
+                    <h2 class="doc-player-name" id="docPlayerName">Nombre Jugador</h2>
+                    <p class="doc-meta"><span id="docPlayerPos">Extremo</span> | Dorsal <span id="docPlayerNum">11</span> | Microciclo: <strong id="docMicrocycleDay" class="text-accent">MD-3</strong></p>
+                  </div>
+                </div>
+                <div class="pdi-doc-actions">
+                  <button class="btn btn-secondary" id="btnExportPDF">
+                    <span>🖨️ Exportar Ficha PDF</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="pdi-doc-body">
+                
+                <!-- 1. CONTEXTO DEL DÍA DEL MICROCICLO -->
+                <div class="pdi-section">
+                  <h3 class="pdi-section-title">
+                    <span class="sec-number">1</span>
+                    <span>Contexto del Microciclo Táctico</span>
+                  </h3>
+                  <div class="pdi-section-content" id="pdiContextText">
+                    <!-- Generated via JS -->
+                  </div>
+                </div>
+
+                <!-- 2. OBJETIVOS FÍSICOS & PREVENTIVOS -->
+                <div class="pdi-section">
+                  <h3 class="pdi-section-title">
+                    <span class="sec-number">2</span>
+                    <span>Estímulo Físico e individualizado (Prevención)</span>
+                  </h3>
+                  <div class="pdi-section-content">
+                    <div class="drill-card physical">
+                      <div class="drill-badge physical" id="docPhysicalBadge">Preventivo / Movilidad</div>
+                      <h4 class="drill-name" id="docPhysicalName">Nombre del Ejercicio Físico</h4>
+                      <p class="drill-description" id="docPhysicalDesc">Descripción de la pauta preventiva o el estímulo físico individualizado del día.</p>
+                      <div class="drill-specs">
+                        <div class="spec-item"><span class="spec-label">Duración:</span> <span id="docPhysicalTime">10 min</span></div>
+                        <div class="spec-item"><span class="spec-label">Intensidad:</span> <span id="docPhysicalIntensity">Baja</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. ROL EN MODELO DE JUEGO -->
+                <div class="pdi-section">
+                  <h3 class="pdi-section-title">
+                    <span class="sec-number">3</span>
+                    <span>Rol en Modelo de Juego (4P)</span>
+                  </h3>
+                  <div class="pdi-section-content">
+                    <div class="model-role-card" id="docModelRoleCard">
+                      <div class="role-column">
+                        <strong>⚽ Fase Ofensiva:</strong>
+                        <span id="docRoleOffensive">-</span>
+                      </div>
+                      <div class="role-column">
+                        <strong>🛡️ Fase Defensiva:</strong>
+                        <span id="docRoleDefensive">-</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4. TRABAJO ESPECÍFICO DE POSICIÓN / ASPECTO CLAVE -->
+                <div class="pdi-section">
+                  <h3 class="pdi-section-title">
+                    <span class="sec-number">4</span>
+                    <span>Trabajo Técnico-Táctico Específico de Posición</span>
+                  </h3>
+                  <div class="pdi-section-content">
+                    <!-- Enhancement / Strengthen Work -->
+                    <div class="drill-card tech-tactical">
+                      <div class="drill-badge tech-tactical" id="docTechBadge">Técnico Individual</div>
+                      <h4 class="drill-name" id="docTechName">Nombre de la Tarea de Posición</h4>
+                      <p class="drill-description" id="docTechDesc">Descripción detallada del ejercicio adaptado a la posición del jugador y su perfil.</p>
+                      
+                      <div class="coach-focus-box">
+                        <strong>💡 Foco de Corrección del Entrenador:</strong>
+                        <span id="docTechCoachFocus">Prestar especial atención al perfil corporal y el control orientado.</span>
+                      </div>
+
+                      <div class="drill-specs">
+                        <div class="spec-item"><span class="spec-label">Duración:</span> <span id="docTechTime">15 min</span></div>
+                        <div class="spec-item"><span class="spec-label">Volumen sugerido:</span> <span id="docTechReps">3 series x 4 repeticiones</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 5. TAREAS DE MEJORA INDIVIDUAL -->
+                <div class="pdi-section" id="pdiSectionFocusAreas">
+                  <h3 class="pdi-section-title">
+                    <span class="sec-number">5</span>
+                    <span>Tareas de Mejora Individual</span>
+                  </h3>
+                  <div id="improvementTasksContainer">
+                    <!-- Dynamically populated via JS -->
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Footer for printing -->
+              <div class="pdi-doc-footer-print">
+                <span>Inter Lleida Mangraners C.F. - Departamento de Rendimiento y Metodología</span>
+                <span id="printDate">Fecha: 16/06/2026</span>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- TAB 2: EDICIÓN / FICHA DE JUGADOR -->
+        <div id="profileViewContainer" style="display: none;">
+          <div class="card player-editor-card" id="playerEditorCard">
+            <h2 class="card-title">👤 Ficha de Perfil del Jugador</h2>
+            
+            <div class="editor-header">
+              <div class="player-avatar" id="editorAvatar">⚽</div>
+              <div class="editor-meta">
+                <h3 id="editorPlayerTitleName">Selecciona un jugador</h3>
+                <p>Modifica los datos del jugador y su estado de fatiga</p>
+              </div>
+            </div>
+
+            <div class="editor-form">
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label for="editPlayerName">Nombre Completo</label>
+                  <input type="text" id="editPlayerName" class="form-control" placeholder="Ej. Joan Mangraners">
+                </div>
+                <div class="form-group flex-small">
+                  <label for="editPlayerNumber">Dorsal</label>
+                  <input type="number" id="editPlayerNumber" class="form-control" min="1" max="99">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label for="editPosition">Posición Principal</label>
+                  <select id="editPosition" class="form-control">
+                    <option value="Portero">Portero (GK)</option>
+                    <option value="Central">Defensa Central (DEC)</option>
+                    <option value="Lateral">Defensa Lateral (LAT)</option>
+                    <option value="Mediocentro">Mediocentro (MCD/MC)</option>
+                    <option value="Extremo">Extremo / Banda (EXT)</option>
+                    <option value="Delantero">Delantero Centro (DEL)</option>
+                  </select>
+                </div>
+                <div class="form-group flex-1">
+                  <!-- Accumulated Physical Load -->
+                  <div class="range-slider">
+                    <div class="range-header">
+                      <label for="rangePhysicalLoad">Carga Física Acumulada</label>
+                      <span class="range-val" id="valPhysicalLoad">3/5</span>
+                    </div>
+                    <input type="range" id="rangePhysicalLoad" min="1" max="5" value="3" step="1">
+                    <div class="load-labels">
+                      <span>Fresco</span>
+                      <span>Óptimo</span>
+                      <span>Fatigado</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+
+              <!-- Aspects to Improve & Enhance -->
+              <div class="editor-aspects-grid">
+                <div class="focus-group">
+                  <h4 class="section-subtitle">🎯 Aspectos a Potenciar (Virtudes)</h4>
+                  <div class="tags-container" id="enhanceTags">
+                    <!-- Populated via JS -->
+                  </div>
+                </div>
+
+                <div class="focus-group">
+                  <h4 class="section-subtitle">⚠️ Aspectos a Mejorar (Debilidades)</h4>
+                  <div class="tags-container" id="improveTags">
+                    <!-- Populated via JS -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Note explaining read-only nature and link to Evaluation -->
+              <div class="eval-shortcut-note" style="margin-top: 15px; padding: 12px; background: rgba(183, 155, 96, 0.08); border: 1px solid rgba(183, 155, 96, 0.2); border-radius: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                <p style="margin: 0; font-size: 0.82rem; color: var(--color-text-muted); line-height: 1.4;">
+                  ℹ️ Las virtudes y debilidades son de <strong>sólo lectura</strong> aquí. Se calculan automáticamente basándose en las notas de la evaluación del jugador.
+                </p>
+                <button type="button" class="btn btn-secondary" id="btnGoToEvaluation" style="padding: 6px 12px; font-size: 0.8rem; white-space: nowrap;">
+                  📊 Ir a Evaluación
+                </button>
+              </div>
+
+              <div class="divider"></div>
+              
+              <!-- Save/Delete buttons -->
+              <div class="editor-actions">
+                <button class="btn btn-danger-outline" id="btnDeletePlayer" title="Eliminar jugador permanentemente">
+                  🗑️ Eliminar Jugador
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: GESTIÓN DE PLANTILLA -->
+        <div id="squadViewContainer" style="display: none;">
+          <div class="card squad-dashboard-card" id="squadDashboardContainer">
+            <h2 class="card-title">
+              <span>👥 Plantilla del Primer Equipo</span>
+              <button class="btn btn-primary" id="btnSquadAddPlayer" title="Registrar nuevo jugador">
+                <span>➕ Registrar Jugador</span>
+              </button>
+            </h2>
+            <div class="squad-info-summary">
+              <span id="squadCountText">Cargando plantilla...</span>
+            </div>
+            <div class="squad-grid" id="squadGrid">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: EVALUACIÓN DE JUGADOR -->
+        <div id="evaluationViewContainer" style="display: none;">
+          <div class="card player-evaluation-card" id="playerEvaluationCard">
+            <h2 class="card-title" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+              <span>📊 Evaluación de Jugador según Perfil</span>
+              <div class="eval-player-select" style="display: flex; align-items: center; gap: 8px;">
+                <label for="evalPlayerDropdown" style="font-size: 0.8rem; font-weight: 600; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; margin: 0;">Evaluar a:</label>
+                <select id="evalPlayerDropdown" class="form-control" style="width: 250px; padding: 6px 12px; font-size: 0.88rem;">
+                  <!-- Dinámico -->
+                </select>
+              </div>
+            </h2>
+            
+            <div class="evaluation-grid">
+              
+              <!-- Left Column: Dynamic Sliders Form -->
+              <div class="eval-form-column">
+                <div class="eval-header-info">
+                  <h3 id="evalPlayerNameTitle">Nombre Jugador</h3>
+                  <p>Evaluación de rendimiento en base a los criterios de <strong id="evalPlayerPositionTitle" class="text-accent">Posición</strong></p>
+                </div>
+                <div class="eval-criteria-list" id="evalCriteriaContainer">
+                  <!-- Populated dynamically via JS -->
+                </div>
+              </div>
+              
+              <!-- Right Column: Results & Action Summary -->
+              <div class="eval-summary-column">
+                <div class="eval-summary-card">
+                  <h4 class="section-subtitle">Promedios de Rendimiento</h4>
+                  
+                  <div class="overall-score-container">
+                    <span class="overall-label">Índice Global (GPA)</span>
+                    <div class="overall-value" id="overallEvalScore">3.0</div>
+                    <div class="overall-scale">escala 1.0 - 5.0</div>
+                  </div>
+                  
+                  <div class="divider"></div>
+                  
+                  <!-- Technical average bar -->
+                  <div class="bar-rating-group">
+                    <div class="bar-rating-header">
+                      <span>Técnico</span>
+                      <span id="avgEvalTech">3.0/5</span>
+                    </div>
+                    <div class="bar-rating-bg">
+                      <div class="bar-rating-fill fill-tech" id="fillEvalTech" style="width: 60%;"></div>
+                    </div>
+                  </div>
+                  
+                  <!-- Physical average bar -->
+                  <div class="bar-rating-group">
+                    <div class="bar-rating-header">
+                      <span>Físico</span>
+                      <span id="avgEvalPhys">3.0/5</span>
+                    </div>
+                    <div class="bar-rating-bg">
+                      <div class="bar-rating-fill fill-phys" id="fillEvalPhys" style="width: 60%;"></div>
+                    </div>
+                  </div>
+                  
+                  <!-- Tactical average bar -->
+                  <div class="bar-rating-group">
+                    <div class="bar-rating-header">
+                      <span>Táctico (4P)</span>
+                      <span id="avgEvalTact">3.0/5</span>
+                    </div>
+                    <div class="bar-rating-bg">
+                      <div class="bar-rating-fill fill-tact" id="fillEvalTact" style="width: 60%;"></div>
+                    </div>
+                  </div>
+                  
+                  <div class="divider"></div>
+                  
+                  <div class="recommendation-box" id="evalRecommendationBox">
+                    <strong>🎯 Foco de Mejora Sugerido:</strong>
+                    <p id="evalRecommendationText">Cargando recomendación...</p>
+                  </div>
+                  
+                  <div class="divider"></div>
+                  
+                  <button class="btn btn-primary btn-full" id="btnSaveEvaluation">
+                    💾 Guardar Notas de Evaluación
+                  </button>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: MODELO DE JUEGO (GAME MODEL REFERENCE) -->
+        <div id="gameModelViewContainer" style="display: none;">
+          <div class="card pdi-document-card">
+            <div class="pdi-doc-header">
+              <div class="pdi-doc-logo-title">
+                <div class="doc-badge" style="background: var(--color-warning);">MDJ</div>
+                <div>
+                  <h2 class="doc-player-name">Modelo de Juego Oficial</h2>
+                  <p class="doc-meta"><span class="text-accent">Inter Lleida Mangraners C.F.</span> | Principios y Subprincipios por Fase de Juego</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="pdi-doc-body" style="padding: 20px;">
+              <!-- Selector de Fases (Pills) -->
+              <div class="position-selector-tabs" id="gameModelPhaseSelector" style="margin-bottom: 20px; display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px;">
+                <button type="button" class="position-tab-btn active" data-phase="1">⚽ Org. Ofensiva (Ataque)</button>
+                <button type="button" class="position-tab-btn" data-phase="2">⚡ Transición Ofensiva</button>
+                <button type="button" class="position-tab-btn" data-phase="3">🛡️ Org. Defensiva (Defensa)</button>
+                <button type="button" class="position-tab-btn" data-phase="4">⚠️ Transición Defensiva</button>
+              </div>
+
+              <!-- Contenedor dinámico de Principios -->
+              <div id="gamePrinciplesDynamicContainer">
+                <div class="phase-description-box" id="gameModelPhaseDesc" style="margin-bottom: 20px;">
+                  <!-- Dinámico -->
+                </div>
+                
+                <div class="game-principles-list" id="gamePrinciplesList" style="display: flex; flex-direction: column; gap: 16px;">
+                  <!-- Dinámico -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 6: PERFIL POR POSICIÓN (POSITIONAL REQUIREMENT PROFILES) -->
+        <div id="positionalProfileViewContainer" style="display: none;">
+          <div class="card pdi-document-card">
+            <div class="pdi-doc-header">
+              <div class="pdi-doc-logo-title">
+                <div class="doc-badge" style="background: var(--color-gold); color: black;">PFP</div>
+                <div>
+                  <h2 class="doc-player-name">Perfil de Jugador por Posición</h2>
+                  <p class="doc-meta">Requisitos Técnicos, Físicos y Tácticos (4P) | Inter Lleida Mangraners C.F.</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="pdi-doc-body" style="padding: 20px;">
+              <!-- Positional Buttons Selector (Pills) -->
+              <div class="position-selector-tabs">
+                <button type="button" class="position-tab-btn active" data-position="Portero">⚽ Portero (GK)</button>
+                <button type="button" class="position-tab-btn" data-position="Central">🛡️ Central (DEC)</button>
+                <button type="button" class="position-tab-btn" data-position="Lateral">🏃 Lateral (LAT)</button>
+                <button type="button" class="position-tab-btn" data-position="Mediocentro">🧠 Mediocentro (MC)</button>
+                <button type="button" class="position-tab-btn" data-position="Extremo">⚡ Extremo (EXT)</button>
+                <button type="button" class="position-tab-btn" data-position="Delantero">🎯 Delantero (DEL)</button>
+              </div>
+
+              <!-- Positional Profile Active View Area -->
+              <div class="position-profile-details-card">
+                <div class="profile-position-title-row">
+                  <h3 id="activeProfilePositionName" style="color: var(--color-gold); margin: 0; font-size: 1.3rem;">Posición</h3>
+                  <span class="badge" id="activeProfilePositionBadge" style="background: rgba(183, 155, 96, 0.15); color: var(--color-gold); padding: 4px 12px; font-size: 0.76rem; border-radius: 20px; border: 1px solid rgba(183,183,96,0.35);">GK</span>
+                </div>
+
+                <div class="profile-quote-block">
+                  <p id="activeProfilePositionQuote">Cita o lema de la posición...</p>
+                </div>
+
+                <!-- Collapsible Positional Sections (Independent Accordion) -->
+                <div class="profile-collapse-container">
+                  <!-- Técnico -->
+                  <div class="profile-collapse-card">
+                    <button type="button" class="profile-collapse-header active" data-target="collapseTechContent">
+                      <span class="collapse-title">⚽ Perfil Técnico</span>
+                      <span class="collapse-indicator">▼</span>
+                    </button>
+                    <div class="profile-collapse-content active" id="collapseTechContent">
+                      <ul class="profile-bullet-list" id="activeProfileTechList">
+                        <!-- Dinámico -->
+                      </ul>
+                    </div>
+                  </div>
+
+                  <!-- Físico -->
+                  <div class="profile-collapse-card">
+                    <button type="button" class="profile-collapse-header active" data-target="collapsePhysContent">
+                      <span class="collapse-title" style="color: var(--color-accent);">🏃 Perfil Físico</span>
+                      <span class="collapse-indicator">▼</span>
+                    </button>
+                    <div class="profile-collapse-content active" id="collapsePhysContent">
+                      <ul class="profile-bullet-list" id="activeProfilePhysList">
+                        <!-- Dinámico -->
+                      </ul>
+                    </div>
+                  </div>
+
+                  <!-- Táctico (4P) -->
+                  <div class="profile-collapse-card">
+                    <button type="button" class="profile-collapse-header active" data-target="collapseTactContent">
+                      <span class="collapse-title" style="color: #7ca5e0;">🧠 Perfil Táctico (4P)</span>
+                      <span class="collapse-indicator">▼</span>
+                    </button>
+                    <div class="profile-collapse-content active" id="collapseTactContent">
+                      <ul class="profile-bullet-list" id="activeProfileTactList">
+                        <!-- Dinámico -->
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>© 2026 Inter Lleida Mangraners C.F. - Plataforma de Rendimiento Deportivo y Metodología del Entrenamiento</p>
+    </footer>
+
+  </div>
+
+  <!-- MODAL: ADD / EDIT PLAYER -->
+  <div class="dialog-overlay" id="playerModal">
+    <div class="dialog-content">
+      <h3 class="dialog-header" id="modalTitle">Registrar Nuevo Jugador</h3>
+      
+      <div class="form-group">
+        <label for="inputPlayerName">Nombre Completo del Jugador</label>
+        <div class="input-container">
+          <span class="input-icon">👤</span>
+          <input type="text" id="inputPlayerName" class="form-control" placeholder="Ej. Joan Mangraners" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group flex-1">
+          <label for="inputPlayerPosition">Posición Principal</label>
+          <select id="inputPlayerPosition" class="form-control">
+            <option value="Portero">Portero (GK)</option>
+            <option value="Central">Defensa Central (DEC)</option>
+            <option value="Lateral">Defensa Lateral (LAT)</option>
+            <option value="Mediocentro">Mediocentro (MC)</option>
+            <option value="Extremo">Extremo / Banda (EXT)</option>
+            <option value="Delantero">Delantero Centro (DEL)</option>
+          </select>
+        </div>
+        <div class="form-group flex-small">
+          <label for="inputPlayerNumber">Dorsal</label>
+          <input type="number" id="inputPlayerNumber" class="form-control" min="1" max="99" value="1">
+        </div>
+      </div>
+
+      <div class="dialog-buttons">
+        <button class="btn btn-secondary" id="btnCancelModal">Cancelar</button>
+        <button class="btn btn-primary" id="btnConfirmModal">Añadir Jugador</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MANAGE TAGS (IMPROVE / ENHANCE) -->
+  <div class="dialog-overlay" id="tagsModal">
+    <div class="dialog-content">
+      <h3 class="dialog-header" id="tagsModalTitle">Gestionar Objetivos</h3>
+      <p class="dialog-desc">Selecciona las cualidades del jugador para personalizar su plan.</p>
+      
+      <!-- Predefined List Checkboxes -->
+      <div class="tags-selector-list" id="tagsCheckboxList">
+        <!-- Dynamically populated via JS -->
+      </div>
+
+      <!-- Add Custom Aspect Form -->
+      <div class="form-group custom-aspect-form">
+        <label for="inputCustomAspect">¿Falta algún aspecto? Añade uno personalizado:</label>
+        <div class="input-inline">
+          <input type="text" id="inputCustomAspect" class="form-control" placeholder="Ej. Control de perfil en carrera">
+          <button class="btn btn-secondary" id="btnAddCustomAspect">Añadir</button>
+        </div>
+      </div>
+
+      <div class="dialog-buttons">
+        <button class="btn btn-primary btn-full" id="btnSaveTags">Confirmar y Aplicar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT TASK (NEW / UPDATE EXERCISES) -->
+  <div class="dialog-overlay" id="taskModal">
+    <div class="dialog-content">
+      <h3 class="dialog-header">Editar Tarea de Mejora</h3>
+      <p class="dialog-desc" id="taskModalDesc">Modifica el ejercicio específico asignado para el aspecto a mejorar.</p>
+      
+      <div class="form-group">
+        <label for="inputTaskAspect">Aspecto a Mejorar</label>
+        <input type="text" id="inputTaskAspect" class="form-control" readonly style="background: rgba(255,255,255,0.05); color: var(--color-text-muted);">
+      </div>
+
+      <div class="form-group">
+        <label for="inputTaskName">Nombre del Ejercicio / Tarea</label>
+        <input type="text" id="inputTaskName" class="form-control" placeholder="Ej. Circuito de Pase y Apoyo en T" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group flex-1">
+          <label for="inputTaskCategory">Categoría</label>
+          <select id="inputTaskCategory" class="form-control">
+            <option value="physical">🏃 Físico</option>
+            <option value="technical">⚽ Técnico</option>
+            <option value="tactical">🧠 Táctico</option>
+          </select>
+        </div>
+        <div class="form-group flex-1">
+          <label for="inputTaskDuration">Duración</label>
+          <input type="text" id="inputTaskDuration" class="form-control" placeholder="Ej. 10 min o 3 series de 5 min">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="inputTaskVolume">Volumen Sugerido / Repeticiones</label>
+        <input type="text" id="inputTaskVolume" class="form-control" placeholder="Ej. 3 series x 8 repeticiones">
+      </div>
+
+      <div class="form-group">
+        <label for="inputTaskMethodology">📋 Metodología / Instrucciones del Ejercicio</label>
+        <textarea id="inputTaskMethodology" class="form-control" rows="4" placeholder="Describe cómo se ejecuta el ejercicio táctico o técnico paso a paso..." style="resize: vertical;"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="inputTaskCoachFocus">🎯 Foco de Atención del Entrenador</label>
+        <textarea id="inputTaskCoachFocus" class="form-control" rows="3" placeholder="¿En qué detalles corporales, de tiempo o de decisión debe enfocarse el entrenador para corregir?" style="resize: vertical;"></textarea>
+      </div>
+
+      <!-- SECCIÓN: PIZARRA TÁCTICA INTERACTIVA -->
+      <div class="form-group">
+        <label>🗺️ Pizarra Táctica del Ejercicio (Gráfico)</label>
+        <div class="tactical-board-container">
+          <div class="board-toolbar">
+            <button type="button" class="tool-btn active" data-tool="select" title="Seleccionar y arrastrar">🖐️</button>
+            <button type="button" class="tool-btn" data-tool="player-home" title="Ficha Local (Azul)">🔵</button>
+            <button type="button" class="tool-btn" data-tool="player-away" title="Ficha Rival (Rojo)">🔴</button>
+            <button type="button" class="tool-btn" data-tool="cone" title="Cono de entrenamiento">🔶</button>
+            <button type="button" class="tool-btn" data-tool="ball" title="Balón">⚽</button>
+            <button type="button" class="tool-btn" data-tool="arrow-run" title="Línea de Carrera (Flecha continua)">🏃↗️</button>
+            <button type="button" class="tool-btn" data-tool="arrow-pass" title="Línea de Pase (Flecha discontinua)">⚽⤏</button>
+            <span class="toolbar-separator"></span>
+            <button type="button" class="tool-btn tool-danger" id="btnDeleteSelectedElement" title="Borrar seleccionado" disabled>🗑️</button>
+            <button type="button" class="tool-btn tool-danger" id="btnClearBoard" title="Limpiar pizarra">🔄</button>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="boardEditorCanvas" width="480" height="300"></canvas>
+          </div>
+          <div class="board-footer-help">
+            <span>💡 <strong>Tip:</strong> Selecciona una herramienta para añadir elementos. Arrastra las fichas y conos para posicionarlos. Para flechas, pulsa, arrastra y suelta.</span>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="dialog-buttons">
+        <button class="btn btn-secondary" id="btnCancelTaskModal">Cancelar</button>
+        <button class="btn btn-primary" id="btnSaveTaskModal">Guardar Tarea</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="modelo_juego_data.js"></script>
+  <script src="data/posiciones.js"></script>
+  <script src="data/ejercicios.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+

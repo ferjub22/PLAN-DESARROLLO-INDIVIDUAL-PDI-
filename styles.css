@@ -1,0 +1,3000 @@
+/* ==========================================================================
+   CSS PRINCIPAL - PLAN DESARROLLO INDIVIDUAL (PDI)
+   Diseño premium, responsive, glassmorphism y optimizado para fútbol.
+   ========================================================================== */
+
+/* Variables del sistema de diseño */
+:root {
+  --color-bg: #0d1b2f;
+  --color-bg-card: rgba(13, 27, 47, 0.75);
+  --color-border: rgba(183, 155, 96, 0.15);
+  --color-border-hover: rgba(183, 155, 96, 0.35);
+  
+  /* Paleta de Acentos */
+  --color-gold: #b79b60;
+  --color-gold-glow: rgba(183, 155, 96, 0.25);
+  --color-accent: #10b981; /* Verde esmeralda */
+  --color-accent-glow: rgba(16, 185, 129, 0.25);
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-danger-glow: rgba(239, 68, 68, 0.15);
+  
+  /* Textos */
+  --color-text: #ffffff;
+  --color-text-muted: #8a9ba8;
+  --color-text-dark: #0d1b2f;
+  
+  /* Gradientes */
+  --grad-premium: linear-gradient(135deg, #162a45 0%, #081220 100%);
+  --grad-gold: linear-gradient(135deg, #b79b60 0%, #907641 100%);
+  --grad-accent: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  
+  /* Fuentes */
+  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-title: 'Outfit', sans-serif;
+}
+
+/* Reset general */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-bg);
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(183, 155, 96, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 40%);
+  color: var(--color-text);
+  font-family: var(--font-main);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+/* Contenedor de la app */
+.app-container {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 12px 20px 10px 20px;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+/* CABECERA (Header) */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 4px 0 10px 0;
+}
+
+.brand-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.shield-container {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-gold);
+  border-radius: 14px;
+  box-shadow: 0 4px 15px var(--color-gold-glow);
+  overflow: hidden;
+}
+
+.brand-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4px;
+}
+
+.shield-fallback {
+  font-size: 2rem;
+}
+
+.brand-title h1 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.brand-title p {
+  font-size: 0.95rem;
+  color: var(--color-gold);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Selector de microciclo */
+.microcycle-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.microcycle-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--color-text-muted);
+}
+
+.microcycle-selector {
+  display: flex;
+  background: rgba(17, 24, 39, 0.6);
+  border: 1px solid var(--color-border);
+  padding: 4px;
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+}
+
+.micro-btn {
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 85px;
+}
+
+.micro-btn .day-code {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.micro-btn .day-name {
+  font-size: 0.65rem;
+  font-weight: 500;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+
+.micro-btn:hover {
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.micro-btn.active {
+  background: var(--grad-gold);
+  color: var(--color-text-dark);
+  box-shadow: 0 4px 12px var(--color-gold-glow);
+}
+
+.micro-btn.matchday {
+  border: 1px dashed rgba(239, 68, 68, 0.3);
+}
+
+.micro-btn.matchday.active {
+  background: var(--color-danger);
+  color: white;
+  box-shadow: 0 4px 12px var(--color-danger-glow);
+  border: none;
+}
+
+/* Línea divisora decorativa */
+.header-divider {
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--color-gold) 0%, rgba(183, 155, 96, 0.1) 80%, transparent 100%);
+  margin-bottom: 12px;
+  border-radius: 1px;
+}
+
+/* GRID DEL DASHBOARD */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 16px;
+  align-items: stretch;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* CARDS (Paneles) */
+.card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  margin-bottom: 0;
+  transition: border-color 0.3s ease;
+}
+
+.card:hover {
+  border-color: var(--color-border-hover);
+}
+
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-subtitle {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+/* ELEMENTOS DE FORMULARIO */
+.form-control {
+  width: 100%;
+  background: rgba(10, 15, 26, 0.8);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px var(--color-gold-glow);
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.flex-1 { flex: 1; }
+.flex-small { width: 80px; }
+
+/* BOTONES */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+}
+
+.btn-primary {
+  background: var(--grad-gold);
+  color: var(--color-text-dark);
+  box-shadow: 0 4px 10px var(--color-gold-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px var(--color-gold-glow);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--color-border-hover);
+}
+
+.btn-danger-outline {
+  background: transparent;
+  color: var(--color-danger);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger-outline:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: var(--color-danger);
+}
+
+.btn-icon {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  padding: 0;
+  cursor: pointer;
+}
+
+.btn-icon:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--color-gold);
+}
+
+.btn-text-action {
+  background: transparent;
+  border: none;
+  color: var(--color-gold);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: color 0.2s ease;
+}
+
+.btn-text-action:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* BADGES & TAGS */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-text);
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+  min-height: 28px;
+}
+
+.tag {
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(197, 168, 128, 0.1);
+  color: var(--color-gold);
+  border: 1px solid rgba(197, 168, 128, 0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tag.improve {
+  background: rgba(245, 158, 11, 0.08);
+  color: var(--color-warning);
+  border-color: rgba(245, 158, 11, 0.25);
+}
+
+.tag.empty {
+  font-style: italic;
+  background: transparent;
+  border: 1px dashed var(--color-border);
+  color: var(--color-text-muted);
+}
+
+/* SIDEBAR: PERFIL DE JUGADOR */
+.player-selector-card .select-wrapper {
+  position: relative;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.player-avatar {
+  width: 50px;
+  height: 50px;
+  background: var(--grad-premium);
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.player-meta-title h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.player-meta-title p {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.profile-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 8px 0;
+}
+
+.profile-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.profile-actions button {
+  flex: 1;
+}
+
+/* SLIDER PERSONALIZADO DE CARGA */
+.range-slider {
+  margin-top: 8px;
+}
+
+.range-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.range-val {
+  color: var(--color-gold);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--color-gold);
+  transition: transform 0.1s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+
+.load-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* KPI ROW (KPIs superiores de la hoja de entrenamiento) */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.kpi-card {
+  background: rgba(17, 24, 39, 0.65);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.kpi-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  letter-spacing: 0.5px;
+}
+
+.kpi-value {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-text);
+  margin: 4px 0;
+  letter-spacing: -0.5px;
+}
+
+.kpi-desc {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+/* Estados de KPIs */
+.target-load .kpi-value { color: var(--color-gold); }
+.session-focus .kpi-value { color: var(--color-accent); }
+.risk-index .kpi-value { color: var(--color-accent); }
+.risk-index.warning .kpi-value { color: var(--color-warning); }
+.risk-index.danger .kpi-value { color: var(--color-danger); }
+
+/* BANNERS DE ALERTA */
+.alert-banner {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid var(--color-warning);
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+  animation: fadeIn 0.3s ease;
+}
+
+.alert-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.alert-text strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--color-warning);
+  margin-bottom: 2px;
+}
+
+.alert-text p {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+/* PANTALLA DE BIENVENIDA */
+.welcome-card {
+  text-align: center;
+  padding: 60px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+.welcome-graphics {
+  font-size: 4.5rem;
+  margin-bottom: 20px;
+  text-shadow: 0 4px 20px var(--color-gold-glow);
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.welcome-card h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: var(--color-gold);
+}
+
+.welcome-card p {
+  color: var(--color-text-muted);
+  max-width: 500px;
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+}
+
+/* HOJA DE DOCUMENTO DEL PDI */
+.pdi-document-card {
+  border: 2px solid var(--color-border);
+  background: linear-gradient(180deg, rgba(17, 24, 39, 0.9) 0%, rgba(10, 15, 26, 0.95) 100%);
+  padding: 28px;
+}
+
+.pdi-doc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.pdi-doc-logo-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.doc-badge {
+  background: var(--color-gold);
+  color: var(--color-text-dark);
+  font-weight: 800;
+  font-size: 1.1rem;
+  padding: 4px 10px;
+  border-radius: 8px;
+  letter-spacing: 0.5px;
+}
+
+.doc-player-name {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.doc-meta {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+.text-accent {
+  color: var(--color-gold);
+}
+
+.pdi-doc-actions {
+  display: flex;
+}
+
+/* Secciones del PDI */
+.pdi-section {
+  margin-bottom: 24px;
+}
+
+.pdi-section:last-child {
+  margin-bottom: 0;
+}
+
+.pdi-section-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--color-gold);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.pdi-section-title .sec-number {
+  background: rgba(197, 168, 128, 0.12);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  border: 1px solid rgba(197, 168, 128, 0.3);
+}
+
+.pdi-section-content {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Foco del día contextual */
+#pdiContextText {
+  background: rgba(255, 255, 255, 0.02);
+  border-left: 3px solid var(--color-gold);
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+  color: var(--color-text);
+}
+
+/* TARJETAS DE EJERCICIO (Drill cards) */
+.drill-card {
+  background: rgba(10, 15, 26, 0.5);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 10px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.drill-card:hover {
+  border-color: var(--color-border-hover);
+}
+
+.drill-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.drill-badge.physical {
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--color-accent);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.drill-badge.tech-tactical {
+  background: rgba(197, 168, 128, 0.12);
+  color: var(--color-gold);
+  border: 1px solid rgba(197, 168, 128, 0.25);
+}
+
+.drill-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+.drill-description {
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+/* Foco de corrección */
+.coach-focus-box {
+  background: rgba(197, 168, 128, 0.04);
+  border: 1px dashed rgba(197, 168, 128, 0.25);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: var(--color-text);
+  margin-bottom: 14px;
+}
+
+.coach-focus-box strong {
+  color: var(--color-gold);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.drill-specs {
+  display: flex;
+  gap: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 10px;
+  font-size: 0.8rem;
+}
+
+.spec-item {
+  display: flex;
+  gap: 6px;
+}
+
+.spec-label {
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+/* Columnas de focos a mejorar/potenciar */
+.focus-areas-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.focus-column {
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(10, 15, 26, 0.5);
+  border: 1px solid var(--color-border);
+}
+
+.focus-column.improve-col {
+  border-left: 3px solid var(--color-warning);
+}
+
+.focus-column.enhance-col {
+  border-left: 3px solid var(--color-gold);
+}
+
+.column-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.column-title span {
+  font-size: 0.95rem;
+  color: var(--color-text);
+  margin-top: 4px;
+}
+
+.improve-col .column-title { color: var(--color-warning); }
+.enhance-col .column-title { color: var(--color-gold); }
+
+.column-desc {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   ESTILOS NUEVAS PESTAÑAS: MODELO DE JUEGO Y PERFIL DE POSICIÓN
+   ========================================================================== */
+
+/* Grid de los 4 Pilares (Modelo de Juego) */
+.game-model-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.game-model-grid .kpi-card {
+  padding: 16px;
+  text-align: left;
+  background: rgba(10, 15, 26, 0.4);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.game-model-grid .kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.principle-category-box {
+  background: rgba(10, 15, 26, 0.35);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 15px;
+}
+
+.principle-cat-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding-bottom: 8px;
+}
+
+.principle-row-card {
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+  padding: 12px 16px;
+  transition: border-color 0.2s ease;
+}
+
+.principle-row-card:hover {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.principle-row-card h5 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+
+.principle-row-card p {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Selector Posicional (Pills) */
+.position-tab-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.position-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-text);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.position-tab-btn.active {
+  background: rgba(183, 155, 96, 0.15);
+  color: var(--color-gold);
+  border-color: var(--color-gold);
+  box-shadow: 0 0 10px rgba(183, 155, 96, 0.15);
+}
+
+/* Contenedores de Perfil de Posición Compactos */
+.position-selector-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.position-profile-details-card {
+  background: rgba(10, 15, 26, 0.6);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.profile-position-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.profile-quote-block {
+  background: rgba(255, 255, 255, 0.02);
+  border-left: 3px solid var(--color-gold);
+  padding: 8px 14px;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 12px;
+}
+
+.profile-quote-block p {
+  margin: 0;
+  font-style: italic;
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+/* Listas en Perfil de Posición */
+.profile-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.profile-bullet-list li {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.profile-bullet-list li strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* Contenedores de Perfil de Posición Colapsables (Desplegable Horizontal) */
+.profile-collapse-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-top: 15px;
+}
+
+@media (max-width: 768px) {
+  .profile-collapse-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.profile-collapse-card {
+  background: rgba(10, 15, 26, 0.4);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-collapse-card:hover {
+  border-color: var(--color-border-hover);
+}
+
+.profile-collapse-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+.profile-collapse-header:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.profile-collapse-header:focus-visible {
+  outline: 2px solid var(--color-gold);
+}
+
+.collapse-indicator {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-block;
+  transform: rotate(-90deg); /* Colapsado apunta a la derecha */
+}
+
+.profile-collapse-header.active .collapse-indicator {
+  transform: rotate(0deg); /* Abierto apunta hacia abajo */
+}
+
+.profile-collapse-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+  opacity: 0;
+}
+
+.profile-collapse-content.active {
+  max-height: 350px;
+  opacity: 1;
+}
+
+.profile-collapse-content > ul {
+  min-height: 0;
+  padding: 12px 16px;
+  margin: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pdi-doc-footer-print {
+  display: none; /* Oculto en pantalla */
+}
+
+/* ================================================================
+   TARJETAS DE TAREA DE MEJORA INDIVIDUAL
+   ================================================================ */
+#improvementTasksContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.improvement-task-card {
+  background: rgba(10, 15, 26, 0.6);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.improvement-task-card:hover {
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.task-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.task-number {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: var(--color-warning);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.task-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-aspect-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-warning);
+  margin-bottom: 2px;
+}
+
+.task-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-cat-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.task-cat-badge.task-physical {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--color-accent);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.task-cat-badge.task-technical {
+  background: rgba(197, 168, 128, 0.1);
+  color: var(--color-gold);
+  border: 1px solid rgba(197, 168, 128, 0.25);
+}
+
+.task-cat-badge.task-tactical {
+  background: rgba(124, 165, 224, 0.1);
+  color: #7ca5e0;
+  border: 1px solid rgba(124, 165, 224, 0.25);
+}
+
+.task-cat-badge.task-custom {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+}
+
+.task-card-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.task-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--color-text-muted);
+  margin-bottom: 5px;
+}
+
+.task-methodology p,
+.task-coach-focus p {
+  font-size: 0.86rem;
+  color: var(--color-text);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.task-coach-focus {
+  background: rgba(245, 158, 11, 0.04);
+  border-left: 3px solid rgba(245, 158, 11, 0.4);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+}
+
+.task-coach-focus p {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.task-specs-row {
+  display: flex;
+  gap: 20px;
+  padding: 10px 14px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.task-spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.task-spec-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--color-text-muted);
+}
+
+.task-spec-value {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-gold);
+}
+
+/* Estado vacío (sin aspectos a mejorar) */
+.task-empty-state {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(16, 185, 129, 0.05);
+  border: 1px dashed rgba(16, 185, 129, 0.2);
+  border-radius: 10px;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.task-empty-icon {
+  font-size: 1.3rem;
+}
+
+/* Aviso de sobrecarga física */
+.task-overload-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(245, 158, 11, 0.07);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: 10px;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+}
+
+.task-overload-icon {
+  font-size: 1.2rem;
+}
+
+
+.dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(4, 7, 13, 0.85);
+  backdrop-filter: blur(8px);
+  display: none; /* Oculto por defecto */
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.dialog-overlay.active {
+  display: flex;
+  animation: fadeIn 0.25s ease;
+}
+
+.dialog-content {
+  background: #0d1321;
+  border: 1px solid var(--color-gold);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 540px;
+  padding: 24px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 20px var(--color-gold-glow);
+  animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dialog-header {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--color-gold);
+  margin-bottom: 16px;
+}
+
+.dialog-desc {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-top: -10px;
+  margin-bottom: 18px;
+}
+
+.dialog-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* Selector en Modal de Aspectos (Checkboxes) */
+.tags-selector-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 8px;
+  margin-bottom: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Scrollbar para lista de modal */
+.tags-selector-list::-webkit-scrollbar {
+  width: 6px;
+}
+.tags-selector-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tags-selector-list::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.checkbox-item:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.checkbox-item input[type="checkbox"] {
+  accent-color: var(--color-gold);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Nombre del criterio dentro del checkbox */
+.checkbox-item-name {
+  font-weight: 600;
+  color: var(--color-text);
+  flex: 1;
+}
+
+/* Descripción colapsable por debajo del checkbox */
+.checkbox-desc-row {
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+  padding: 0 8px 8px 34px;
+  margin-top: -2px;
+}
+
+/* Encabezado de categoría dentro del modal */
+.tags-category-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  padding: 6px 8px 4px;
+  border-radius: 6px;
+  margin-top: 6px;
+}
+
+.tags-category-header:first-child {
+  margin-top: 0;
+}
+
+.tags-category-header .cat-icon {
+  font-size: 0.9rem;
+}
+
+.tags-category-header.cat-physical {
+  color: var(--color-accent);
+  background: rgba(16, 185, 129, 0.06);
+  border-left: 3px solid var(--color-accent);
+}
+
+.tags-category-header.cat-technical {
+  color: var(--color-gold);
+  background: rgba(197, 168, 128, 0.06);
+  border-left: 3px solid var(--color-gold);
+}
+
+.tags-category-header.cat-tactical {
+  color: #7ca5e0;
+  background: rgba(124, 165, 224, 0.06);
+  border-left: 3px solid #7ca5e0;
+}
+
+.tags-category-header.cat-custom {
+  color: var(--color-text-muted);
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 3px solid var(--color-border);
+}
+
+/* Checkboxes con color según categoría */
+.checkbox-cat-physical .checkbox-item-name { color: var(--color-accent); }
+.checkbox-cat-technical .checkbox-item-name { color: var(--color-gold); }
+.checkbox-cat-tactical .checkbox-item-name { color: #7ca5e0; }
+.checkbox-cat-physical { accent-color: var(--color-accent); }
+
+.checkbox-desc-row.checkbox-desc-physical { border-left: 2px solid rgba(16, 185, 129, 0.2); }
+.checkbox-desc-row.checkbox-desc-technical { border-left: 2px solid rgba(197, 168, 128, 0.2); }
+.checkbox-desc-row.checkbox-desc-tactical { border-left: 2px solid rgba(124, 165, 224, 0.2); }
+
+/* Badge de categoría en las etiquetas */
+.tag-cat-badge {
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+/* Tags de categoría física */
+.tag.tag-cat-physical {
+  background: rgba(16, 185, 129, 0.08);
+  color: var(--color-accent);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+/* Tags de categoría técnica */
+.tag.tag-cat-technical {
+  background: rgba(197, 168, 128, 0.1);
+  color: var(--color-gold);
+  border-color: rgba(197, 168, 128, 0.25);
+}
+
+/* Tags de categoría táctica */
+.tag.tag-cat-tactical {
+  background: rgba(124, 165, 224, 0.08);
+  color: #7ca5e0;
+  border-color: rgba(124, 165, 224, 0.2);
+}
+
+/* Tags "a mejorar" con categoría */
+.tag.improve.tag-cat-physical {
+  background: rgba(16, 185, 129, 0.06);
+  color: var(--color-accent);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+.tag.improve.tag-cat-technical {
+  background: rgba(245, 158, 11, 0.08);
+  color: var(--color-warning);
+  border-color: rgba(245, 158, 11, 0.2);
+}
+.tag.improve.tag-cat-tactical {
+  background: rgba(124, 165, 224, 0.07);
+  color: #7ca5e0;
+  border-color: rgba(124, 165, 224, 0.2);
+}
+
+.custom-aspect-form {
+  border-top: 1px solid var(--color-border);
+  padding-top: 14px;
+}
+
+.input-inline {
+  display: flex;
+  gap: 8px;
+}
+
+.input-inline input {
+  flex: 1;
+}
+
+.input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--color-text-muted);
+}
+
+.input-container .form-control {
+  padding-left: 38px;
+}
+
+/* FOOTER GENERAL */
+footer {
+  margin-top: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+/* ANIMACIONES */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.9; }
+}
+
+/* RESPONSIVE */
+@media (max-width: 950px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .brand-section {
+    justify-content: center;
+  }
+  
+  .microcycle-selector {
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  
+  .micro-btn {
+    min-width: 75px;
+    padding: 6px 10px;
+  }
+  
+  .kpi-row {
+    grid-template-columns: 1fr;
+  }
+}
+h1, h2, h3, h4, h5, h6, .brand-title h1, .card-title, .micro-btn .day-code, .kpi-value, .doc-player-name, .pdi-section-title, .drill-name {
+  font-family: var(--font-title);
+}
+
+/* ==========================================================================
+   SISTEMA DE PESTAÑAS (TABS)
+   ========================================================================== */
+.tab-navigation {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  background: rgba(13, 27, 47, 0.5);
+  border: 1px solid var(--color-border);
+  padding: 6px;
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  max-width: 600px;
+}
+
+.tab-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-family: var(--font-main);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+}
+
+.tab-btn:hover {
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tab-btn.active {
+  background: var(--grad-gold);
+  color: var(--color-text-dark);
+  box-shadow: 0 4px 12px var(--color-gold-glow);
+}
+
+.tab-icon {
+  font-size: 1.1rem;
+}
+
+/* Control de diseño y visibilidad del Grid según pestaña */
+.dashboard-grid.tab-pdi-active #playerSummaryCard {
+  display: flex;
+}
+.dashboard-grid.tab-pdi-active #pdiViewContainer {
+  display: flex;
+}
+.dashboard-grid.tab-pdi-active #profileViewContainer,
+.dashboard-grid.tab-pdi-active #squadViewContainer {
+  display: none;
+}
+
+.dashboard-grid.tab-profile-active #playerSummaryCard {
+  display: none; /* Hide summary since editor is open */
+}
+.dashboard-grid.tab-profile-active #profileViewContainer {
+  display: flex;
+}
+.dashboard-grid.tab-profile-active #pdiViewContainer,
+.dashboard-grid.tab-profile-active #squadViewContainer {
+  display: none;
+}
+
+/* Tab Plantilla: Ancho completo y ocultar barra lateral */
+.dashboard-grid.tab-squad-active {
+  grid-template-columns: 1fr;
+}
+.dashboard-grid.tab-squad-active #sidebarPanel {
+  display: none;
+}
+.dashboard-grid.tab-squad-active #squadViewContainer {
+  display: flex;
+}
+.dashboard-grid.tab-squad-active #pdiViewContainer,
+.dashboard-grid.tab-squad-active #profileViewContainer {
+  display: none;
+}
+
+/* Tab Evaluación: Ancho completo y ocultar barra lateral */
+.dashboard-grid.tab-evaluation-active {
+  grid-template-columns: 1fr;
+}
+.dashboard-grid.tab-evaluation-active #sidebarPanel {
+  display: none;
+}
+.dashboard-grid.tab-evaluation-active #evaluationViewContainer {
+  display: flex;
+}
+.dashboard-grid.tab-evaluation-active #pdiViewContainer,
+.dashboard-grid.tab-evaluation-active #profileViewContainer,
+.dashboard-grid.tab-evaluation-active #squadViewContainer {
+  display: none;
+}
+
+/* Tab Modelo de Juego: Ancho completo y ocultar barra lateral */
+.dashboard-grid.tab-gamemodel-active {
+  grid-template-columns: 1fr;
+}
+.dashboard-grid.tab-gamemodel-active #sidebarPanel {
+  display: none;
+}
+
+/* Tab Perfil de Posición: Ancho completo y ocultar barra lateral */
+.dashboard-grid.tab-positionalprofile-active {
+  grid-template-columns: 1fr;
+}
+.dashboard-grid.tab-positionalprofile-active #sidebarPanel {
+  display: none;
+}
+
+/* ==========================================================================
+   ESTILOS DE SOLO LECTURA (SUMMARY CARD) Y EDITOR EN PANEL PRINCIPAL
+   ========================================================================== */
+.player-summary-card {
+  animation: fadeIn 0.3s ease;
+}
+
+.summary-load-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.summary-load-badge {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--color-accent);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.summary-load-badge.warning {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--color-warning);
+  border-color: rgba(245, 158, 11, 0.2);
+}
+
+.summary-load-badge.danger {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--color-danger);
+  border-color: rgba(239, 68, 68, 0.2);
+  animation: pulse 2s infinite ease-in-out;
+}
+
+/* Editor principal ampliado */
+.player-editor-card {
+  animation: fadeIn 0.3s ease;
+  background: linear-gradient(180deg, rgba(17, 24, 39, 0.9) 0%, rgba(13, 27, 47, 0.95) 100%);
+  border: 1px solid var(--color-border);
+  padding: 30px;
+}
+
+.editor-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 18px;
+}
+
+.editor-header .player-avatar {
+  width: 60px;
+  height: 60px;
+  font-size: 1.8rem;
+  background: var(--grad-premium);
+  border: 1px solid var(--color-gold);
+}
+
+.editor-meta h3 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-text);
+  font-family: var(--font-title);
+}
+
+.editor-meta p {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.editor-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.editor-aspects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.editor-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.editor-actions button {
+  flex: 1;
+}
+
+/* ==========================================================================
+   TABLERO DE PLANTILLA (SQUAD DASHBOARD)
+   ========================================================================== */
+.squad-dashboard-card {
+  animation: fadeIn 0.3s ease;
+  padding: 30px;
+}
+
+.squad-info-summary {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-top: -10px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 12px;
+}
+
+.squad-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* Tarjeta de jugador individual de la plantilla */
+.squad-player-card {
+  background: rgba(13, 27, 47, 0.6);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 20px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  min-height: 160px;
+}
+
+.squad-player-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-gold);
+  box-shadow: 0 8px 25px var(--color-gold-glow);
+}
+
+.squad-player-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.squad-player-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--grad-premium);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-family: var(--font-title);
+  color: var(--color-text);
+}
+
+.squad-player-card:hover .squad-player-avatar {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+.squad-player-meta {
+  flex: 1;
+}
+
+.squad-player-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text);
+  font-family: var(--font-title);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 170px;
+}
+
+.squad-player-sub {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin-top: 1px;
+}
+
+.squad-player-number-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  font-family: var(--font-title);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-text-muted);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+}
+
+.squad-player-card:hover .squad-player-number-badge {
+  background: var(--color-gold-glow);
+  color: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+/* Indicador de carga estilo batería en tarjeta plantilla */
+.squad-load-indicator {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.squad-load-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.squad-load-bar-bg {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.squad-load-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+/* Colores de carga en plantilla */
+.squad-load-fill-1, .squad-load-fill-2 {
+  background: var(--grad-accent);
+}
+.squad-load-fill-3 {
+  background: var(--color-warning);
+}
+.squad-load-fill-4, .squad-load-fill-5 {
+  background: var(--color-danger);
+  animation: pulse-glow 1.5s infinite alternate;
+}
+
+/* Aspectos del jugador compactos en la tarjeta plantilla */
+.squad-player-aspects {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  padding-top: 8px;
+  margin-top: auto;
+}
+
+.squad-aspect-item {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tarjeta especial para añadir nuevo jugador */
+.squad-add-player-card {
+  background: rgba(13, 27, 47, 0.2);
+  border: 2px dashed var(--color-border);
+  border-radius: 16px;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: var(--color-text-muted);
+}
+
+.squad-add-player-card:hover {
+  background: rgba(183, 155, 96, 0.03);
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(183, 155, 96, 0.05);
+}
+
+.squad-add-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.squad-add-text {
+  font-weight: 700;
+  font-size: 0.95rem;
+  font-family: var(--font-title);
+}
+
+/* ==========================================================================
+   ESTILOS DE AJUSTE A VENTANA (100VH Y SCROLLS INTERNOS)
+   ========================================================================== */
+.sidebar {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.main-content {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scroll interno de ficha resumen en barra lateral */
+#playerSummaryCard {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#playerSummaryCard .profile-settings {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 6px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Scroll interno para pestaña Plan PDI */
+#pdiViewContainer {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#pdiOutputContainer {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#pdiDocument {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+}
+
+.pdi-doc-body {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 8px;
+  min-height: 0;
+}
+
+/* Ajustes de compactación para PDI Document */
+.pdi-document-card {
+  padding: 18px 22px;
+}
+
+.pdi-doc-header {
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.pdi-section {
+  margin-bottom: 15px;
+}
+
+.pdi-section-title {
+  margin-bottom: 8px;
+}
+
+.model-role-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  background: rgba(183, 155, 96, 0.04);
+  border: 1px solid var(--color-border);
+  padding: 12px 14px;
+  border-radius: 12px;
+  margin-top: 6px;
+}
+
+.role-column {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.role-column strong {
+  color: var(--color-gold);
+  font-family: var(--font-title);
+  font-size: 0.88rem;
+}
+
+.role-column span {
+  color: var(--color-text-muted);
+}
+
+.drill-card {
+  padding: 12px 14px;
+  margin-top: 6px;
+}
+
+.drill-description {
+  margin-bottom: 8px;
+}
+
+.coach-focus-box {
+  padding: 8px 12px;
+}
+
+.focus-areas-split {
+  gap: 12px;
+}
+
+.focus-column {
+  padding: 12px;
+}
+
+/* Scroll interno para pestaña Ficha de Jugador y nuevas pestañas */
+#profileViewContainer,
+#gameModelViewContainer,
+#positionalProfileViewContainer {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#gameModelViewContainer .pdi-document-card,
+#positionalProfileViewContainer .pdi-document-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.player-editor-card {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+}
+
+.player-editor-card .editor-form {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 8px;
+  min-height: 0;
+}
+
+/* Scroll interno para pestaña Plantilla */
+#squadViewContainer {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.squad-dashboard-card {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+}
+
+.squad-grid {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 8px;
+  min-height: 0;
+}
+
+/* Scrollbar premium para contenedores internos */
+.pdi-doc-body::-webkit-scrollbar,
+#playerSummaryCard .profile-settings::-webkit-scrollbar,
+.player-editor-card .editor-form::-webkit-scrollbar,
+.squad-grid::-webkit-scrollbar,
+.eval-criteria-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.pdi-doc-body::-webkit-scrollbar-track,
+#playerSummaryCard .profile-settings::-webkit-scrollbar-track,
+.player-editor-card .editor-form::-webkit-scrollbar-track,
+.squad-grid::-webkit-scrollbar-track,
+.eval-criteria-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 3px;
+}
+
+.pdi-doc-body::-webkit-scrollbar-thumb,
+#playerSummaryCard .profile-settings::-webkit-scrollbar-thumb,
+.player-editor-card .editor-form::-webkit-scrollbar-thumb,
+.squad-grid::-webkit-scrollbar-thumb,
+.eval-criteria-list::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+.pdi-doc-body::-webkit-scrollbar-thumb:hover,
+#playerSummaryCard .profile-settings::-webkit-scrollbar-thumb:hover,
+.player-editor-card .editor-form::-webkit-scrollbar-thumb:hover,
+.squad-grid::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* ==========================================================================
+   ESTILOS DE IMPRESIÓN (PDF)
+   ========================================================================== */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt !important;
+  }
+  
+  .app-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  
+  /* Ocultar elementos de control de interfaz */
+  header,
+  .header-divider,
+  .sidebar,
+  footer,
+  .dialog-overlay,
+  .pdi-doc-actions,
+  .alert-banner {
+    display: none !important;
+  }
+  
+  .dashboard-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+  }
+  
+  /* Formatear el contenedor del documento */
+  .pdi-output-container {
+    display: block !important;
+  }
+  
+  .pdi-document-card {
+    border: none !important;
+    background: white !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    color: black !important;
+  }
+  
+  .doc-badge {
+    border: 2px solid black !important;
+    color: black !important;
+    background: transparent !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  .text-accent,
+  .pdi-section-title,
+  .doc-player-name {
+    color: #1a202c !important;
+  }
+  
+  .pdi-section-title .sec-number {
+    border: 1px solid black !important;
+    color: black !important;
+    background: white !important;
+  }
+  
+  #pdiContextText {
+    border-left: 3px solid black !important;
+    background: #f7fafc !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .model-role-card {
+    border: 1px solid #cbd5e0 !important;
+    background: #f8fafc !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px !important;
+    padding: 10px 12px !important;
+    margin-top: 6px !important;
+    display: grid !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  .role-column strong {
+    color: black !important;
+  }
+  
+  .role-column span {
+    color: #4a5568 !important;
+  }
+  
+  .drill-card {
+    border: 1px solid #cbd5e0 !important;
+    background: #f8fafc !important;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  .drill-badge {
+    border: 1px solid black !important;
+    background: white !important;
+    color: black !important;
+  }
+  
+  .drill-name,
+  .coach-focus-box {
+    color: black !important;
+  }
+  
+  .coach-focus-box {
+    border: 1px dashed #718096 !important;
+    background: #f7fafc !important;
+  }
+  
+  .focus-areas-split {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px !important;
+  }
+  
+  .focus-column {
+    border: 1px solid #cbd5e0 !important;
+    background: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  .focus-column.improve-col {
+    border-left: 3px solid #dd6b20 !important;
+  }
+  
+  .focus-column.enhance-col {
+    border-left: 3px solid #b7791f !important;
+  }
+  
+  /* Mostrar pie de firma e información de impresión */
+  /* Mostrar pie de firma e información de impresión */
+  .pdi-doc-footer-print {
+    display: flex !important;
+    justify-content: space-between;
+    margin-top: 40px;
+    border-top: 1px solid #cbd5e0;
+    padding-top: 10px;
+    font-size: 8pt;
+    color: #718096;
+  }
+
+  /* Estilos para impresión de la evaluación */
+  .player-evaluation-card {
+    border: none !important;
+    background: white !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    color: black !important;
+  }
+  
+  .evaluation-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+    display: block !important;
+  }
+  
+  .eval-form-column {
+    border-right: none !important;
+    padding-right: 0 !important;
+  }
+  
+  .eval-slider-group {
+    border: 1px solid #cbd5e0 !important;
+    background: #f8fafc !important;
+    page-break-inside: avoid;
+    margin-bottom: 12px !important;
+  }
+  
+  .eval-slider-group input[type="range"] {
+    display: none !important; /* Ocultar controles interactivos en impresión */
+  }
+  
+  .eval-slider-header .eval-val-badge {
+    border: 1px solid black !important;
+    color: black !important;
+    background: white !important;
+  }
+  
+  .eval-summary-card {
+    border: 1px solid #cbd5e0 !important;
+    background: #f8fafc !important;
+    page-break-inside: avoid;
+    margin-top: 20px;
+  }
+  
+  .overall-score-container {
+    background: white !important;
+    border: 1px solid #cbd5e0 !important;
+  }
+  
+  .overall-value {
+    color: black !important;
+    text-shadow: none !important;
+  }
+  
+  .bar-rating-bg {
+    border: 1px solid #cbd5e0 !important;
+    background: #edf2f7 !important;
+  }
+}
+
+/* ==========================================================================
+   ESTILOS DE LA PESTAÑA DE EVALUACIÓN
+   ========================================================================== */
+#evaluationViewContainer {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.player-evaluation-card {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+  background: linear-gradient(180deg, rgba(17, 24, 39, 0.9) 0%, rgba(13, 27, 47, 0.95) 100%);
+  padding: 20px;
+}
+
+.evaluation-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.eval-form-column {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border-right: 1px solid var(--color-border);
+  padding-right: 20px;
+}
+
+.eval-summary-column {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.eval-header-info {
+  margin-bottom: 12px;
+}
+
+.eval-header-info h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--color-text);
+  font-family: var(--font-title);
+}
+
+.eval-header-info p {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.eval-criteria-list {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 10px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eval-category {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 4px;
+  margin-top: 6px;
+}
+
+.eval-slider-group {
+  background: rgba(10, 15, 26, 0.4);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  transition: all 0.2s ease;
+}
+
+.eval-slider-group:hover {
+  border-color: var(--color-border-hover);
+  background: rgba(10, 15, 26, 0.6);
+}
+
+.eval-slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.eval-slider-header label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.eval-slider-header .eval-val-badge {
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: var(--color-gold-glow);
+  color: var(--color-gold);
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(183, 155, 96, 0.25);
+  min-width: 32px;
+  text-align: center;
+}
+
+.eval-slider-group input[type="range"] {
+  height: 5px;
+}
+
+.eval-slider-desc {
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+  line-height: 1.3;
+}
+
+.eval-summary-card {
+  background: rgba(10, 15, 26, 0.6);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.overall-score-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  margin: 8px 0;
+}
+
+.overall-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  letter-spacing: 0.8px;
+}
+
+.overall-value {
+  font-size: 2.6rem;
+  font-weight: 800;
+  font-family: var(--font-title);
+  color: var(--color-gold);
+  line-height: 1;
+  margin: 4px 0;
+  text-shadow: 0 0 12px var(--color-gold-glow);
+}
+
+.overall-scale {
+  font-size: 0.68rem;
+  color: var(--color-text-muted);
+}
+
+.bar-rating-group {
+  margin-bottom: 12px;
+}
+
+.bar-rating-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+.bar-rating-bg {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar-rating-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
+}
+
+/* Dynamic colors for rating bars */
+.bar-rating-fill.low-score {
+  background: var(--color-danger);
+}
+.bar-rating-fill.mid-score {
+  background: var(--color-warning);
+}
+.bar-rating-fill.high-score {
+  background: var(--color-accent);
+}
+
+.recommendation-box {
+  background: rgba(183, 155, 96, 0.05);
+  border: 1px dashed rgba(183, 155, 96, 0.25);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 10px 0;
+}
+
+.recommendation-box strong {
+  font-size: 0.8rem;
+  color: var(--color-gold);
+  display: block;
+  margin-bottom: 3px;
+}
+
+.recommendation-box p {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   PIZARRA TÁCTICA INTERACTIVA Y VISUALES DE EJERCICIO
+   ========================================================================== */
+.tactical-board-container {
+  background: rgba(10, 15, 26, 0.45);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.board-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tool-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  color: var(--color-text);
+  height: 32px;
+}
+
+.tool-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--color-gold);
+}
+
+.tool-btn.active {
+  background: rgba(183, 155, 96, 0.15);
+  border-color: var(--color-gold);
+  box-shadow: 0 0 10px rgba(183, 155, 96, 0.2);
+}
+
+.tool-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.toolbar-separator {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 4px;
+}
+
+.tool-danger {
+  background: rgba(239, 68, 68, 0.05);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.tool-danger:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: var(--color-danger);
+}
+
+.canvas-wrapper {
+  display: flex;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#boardEditorCanvas {
+  display: block;
+  background: #112818; /* Campo de fútbol estilo pizarra */
+  max-width: 100%;
+  height: auto;
+  cursor: default;
+}
+
+.board-footer-help {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+  padding: 4px 6px;
+}
+
+/* Gráfico estático en la tarjeta de ejercicio */
+.task-visual-diagram {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+.task-card-canvas {
+  display: block;
+  background: #112818;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Opciones de maquetación en el modal para que no se desborde */
+#taskModal .dialog-content {
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Impresión para pizarras tácticas */
+@media print {
+  .tactical-board-container {
+    border: 1px solid #cbd5e0 !important;
+    background: white !important;
+  }
+  .board-toolbar {
+    display: none !important;
+  }
+  .task-visual-diagram {
+    border: 1px solid #cbd5e0 !important;
+    background: white !important;
+    page-break-inside: avoid;
+  }
+  .task-card-canvas {
+    background: #e2e8f0 !important; /* Campo claro en impresión si hace falta, aunque mantendremos el dibujo del canvas */
+  }
+}
+
+/* ================================================================
+   DYNAMICAL GAME MODEL PRINCIPLES VIEWER STYLES
+   ================================================================ */
+
+.phase-description-box {
+  background: rgba(255, 255, 255, 0.02);
+  border-left: 3px solid var(--color-gold);
+  padding: 14px 18px;
+  border-radius: 0 8px 8px 0;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.principle-dynamic-card {
+  background: rgba(10, 15, 26, 0.45);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 18px 22px;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.principle-dynamic-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+/* Card Themes based on phase */
+.principle-dynamic-card.theme-ofensiva {
+  border-left: 3px solid var(--color-gold);
+}
+.principle-dynamic-card.theme-defensiva {
+  border-left: 3px solid var(--color-danger);
+}
+.principle-dynamic-card.theme-trans-ofensiva {
+  border-left: 3px solid #7ca5e0;
+}
+.principle-dynamic-card.theme-trans-defensiva {
+  border-left: 3px solid var(--color-warning);
+}
+.principle-dynamic-card.theme-abp {
+  border-left: 3px solid #10b981;
+}
+
+.principle-dynamic-card h4.principle-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 6px;
+  color: var(--color-text);
+}
+
+.principle-dynamic-card p.principle-description {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+.behaviors-badge-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px dashed rgba(255, 255, 255, 0.06);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: var(--color-text);
+  margin-bottom: 14px;
+}
+
+.behaviors-badge-container strong {
+  color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+.behaviors-text {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* Table of subprinciples */
+.subprinciples-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  font-size: 0.8rem;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.subprinciples-table th,
+.subprinciples-table td {
+  padding: 10px 14px;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.subprinciples-table th {
+  font-weight: 700;
+  color: var(--color-text-muted);
+  background: rgba(255, 255, 255, 0.02);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.subprinciples-table tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.subprinciples-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.subprinciples-table td strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+
