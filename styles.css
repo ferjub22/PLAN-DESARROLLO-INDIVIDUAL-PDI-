@@ -123,16 +123,16 @@ header {
   letter-spacing: 1px;
 }
 
-/* Selector de microciclo */
+/* Selector de microciclo - Botones estilo tarjeta */
 .microcycle-container {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .microcycle-label {
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.8px;
   color: var(--color-text-muted);
@@ -140,59 +140,125 @@ header {
 
 .microcycle-selector {
   display: flex;
-  background: rgba(17, 24, 39, 0.6);
-  border: 1px solid var(--color-border);
-  padding: 4px;
-  border-radius: 12px;
-  backdrop-filter: blur(8px);
+  gap: 10px; /* Tarjetas separadas */
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  backdrop-filter: none;
 }
 
 .micro-btn {
-  background: transparent;
-  border: none;
+  background: rgba(18, 30, 49, 0.65); /* Tarjeta oscura con fondo translúcido */
+  border: 1px solid var(--color-border);
   color: var(--color-text-muted);
-  padding: 8px 14px;
-  border-radius: 8px;
+  padding: 10px 16px;
+  border-radius: 12px; /* Esquinas más estilizadas */
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  min-width: 85px;
+  min-width: 105px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  backdrop-filter: blur(8px);
 }
 
 .micro-btn .day-code {
-  font-weight: 700;
-  font-size: 0.95rem;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.3px;
+  color: var(--color-text);
+  transition: color 0.3s;
 }
 
 .micro-btn .day-name {
-  font-size: 0.65rem;
-  font-weight: 500;
-  opacity: 0.8;
-  margin-top: 2px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  opacity: 0.85;
+  margin-top: 4px;
+  color: var(--color-text-muted);
+  text-align: center;
+  transition: color 0.3s;
 }
 
 .micro-btn:hover {
-  color: var(--color-text);
-  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-3px);
+  background: rgba(26, 43, 70, 0.8);
+  border-color: rgba(183, 155, 96, 0.5); /* Borde dorado al pasar el ratón */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
 }
 
-.micro-btn.active {
-  background: var(--grad-gold);
-  color: var(--color-text-dark);
-  box-shadow: 0 4px 12px var(--color-gold-glow);
+/* Colores y degradados específicos para el día activo según el foco fisiológico/táctico */
+.micro-btn[data-day="MD_plus_1"].active {
+  background: linear-gradient(135deg, #10b981, #059669); /* Verde (Recuperación) */
+  color: #fff;
+  border-color: #34d399;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.4);
+}
+.micro-btn[data-day="MD_plus_1"].active .day-code,
+.micro-btn[data-day="MD_plus_1"].active .day-name {
+  color: #fff;
 }
 
-.micro-btn.matchday {
-  border: 1px dashed rgba(239, 68, 68, 0.3);
+.micro-btn[data-day="MD_minus_4"].active {
+  background: linear-gradient(135deg, #f59e0b, #d97706); /* Ámbar/Naranja (Tensión/Fuerza) */
+  color: #fff;
+  border-color: #fbbf24;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.4);
+}
+.micro-btn[data-day="MD_minus_4"].active .day-code,
+.micro-btn[data-day="MD_minus_4"].active .day-name {
+  color: #fff;
 }
 
-.micro-btn.matchday.active {
-  background: var(--color-danger);
-  color: white;
-  box-shadow: 0 4px 12px var(--color-danger-glow);
-  border: none;
+.micro-btn[data-day="MD_minus_3"].active {
+  background: linear-gradient(135deg, #06b6d4, #0891b2); /* Cian/Teal (Duración/Resistencia) */
+  color: #fff;
+  border-color: #22d3ee;
+  box-shadow: 0 6px 18px rgba(6, 182, 212, 0.4);
+}
+.micro-btn[data-day="MD_minus_3"].active .day-code,
+.micro-btn[data-day="MD_minus_3"].active .day-name {
+  color: #fff;
+}
+
+.micro-btn[data-day="MD_minus_2"].active {
+  background: linear-gradient(135deg, #ec4899, #db2777); /* Rosa (Velocidad/Reacción) */
+  color: #fff;
+  border-color: #f472b6;
+  box-shadow: 0 6px 18px rgba(236, 72, 153, 0.4);
+}
+.micro-btn[data-day="MD_minus_2"].active .day-code,
+.micro-btn[data-day="MD_minus_2"].active .day-name {
+  color: #fff;
+}
+
+.micro-btn[data-day="MD_minus_1"].active {
+  background: linear-gradient(135deg, #6366f1, #4f46e5); /* Índigo (Activación/Reactividad) */
+  color: #fff;
+  border-color: #818cf8;
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.4);
+}
+.micro-btn[data-day="MD_minus_1"].active .day-code,
+.micro-btn[data-day="MD_minus_1"].active .day-name {
+  color: #fff;
+}
+
+.micro-btn[data-day="MD"].active {
+  background: linear-gradient(135deg, #ef4444, #dc2626); /* Rojo (Partido) */
+  color: #fff;
+  border-color: #f87171;
+  box-shadow: 0 6px 18px rgba(239, 68, 68, 0.4);
+}
+.micro-btn[data-day="MD"].active .day-code,
+.micro-btn[data-day="MD"].active .day-name {
+  color: #fff;
+}
+
+.micro-btn:not(.active):hover .day-code {
+  color: var(--color-gold);
 }
 
 /* Línea divisora decorativa */
@@ -1623,12 +1689,15 @@ footer {
   
   .microcycle-selector {
     overflow-x: auto;
-    padding-bottom: 6px;
+    flex-wrap: nowrap; /* Asegura scroll horizontal en móviles */
+    padding-bottom: 8px;
+    justify-content: flex-start;
   }
   
   .micro-btn {
-    min-width: 75px;
-    padding: 6px 10px;
+    min-width: 95px;
+    padding: 8px 12px;
+    flex-shrink: 0; /* Evita que se compriman */
   }
   
   .kpi-row {
